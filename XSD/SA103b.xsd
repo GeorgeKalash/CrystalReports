@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="TrxPrintView" nillable="true" type="TrxPrintView" />
+  <xs:complexType name="TrxPrintView">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="companyInfo" type="CompanyInfoView" />
+      <xs:element minOccurs="0" maxOccurs="1" name="salesPerson" type="SalesPerson" />
+      <xs:element minOccurs="1" maxOccurs="1" name="logTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="1" maxOccurs="1" name="trxId" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="currencyProfileId" nillable="true" type="xs:short" />
+      <xs:element minOccurs="0" maxOccurs="1" name="deliveryOrders" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" name="bpDefaultIDCategoryId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="masterIDs" type="ArrayOfMasterIDNumberView" />
+      <xs:element minOccurs="0" maxOccurs="1" name="items" type="ArrayOfItemView" />
+      <xs:element minOccurs="0" maxOccurs="1" name="metalSummaries" type="ArrayOfMetalSummary" />
+      <xs:element minOccurs="0" maxOccurs="1" name="client" type="Client" />
+      <xs:element minOccurs="0" maxOccurs="1" name="quickView" type="ClientQuickView" />
+      <xs:element minOccurs="0" maxOccurs="1" name="trxHeader" type="TransactionView" />
+      <xs:element minOccurs="0" maxOccurs="1" name="billAddress" type="AddressBookView" />
+      <xs:element minOccurs="1" maxOccurs="1" name="pureMetalQty" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="sumPureMetalQty" type="xs:decimal" />
+      <xs:element minOccurs="0" maxOccurs="1" name="qrCode" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CompanyInfoView">
+    <xs:complexContent mixed="false">
+      <xs:extension base="CompanyInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="address" type="AddressBookView" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="CompanyInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="name" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="flName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="taxNo" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="licenseNo" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="crNo" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="logoUrl" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="webSite" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="dateFormat" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" name="plantId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="timeZone" nillable="true" type="xs:short" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AddressBookView">
+    <xs:complexContent mixed="false">
+      <xs:extension base="AddressBook">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="countryName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="countryRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="stateName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="city" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="cityDistrict" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="AddressBook">
+    <xs:complexContent mixed="false">
+      <xs:extension base="Identity">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="name" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="street1" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="street2" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="postalCode" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="countryId" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="cityId" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="stateId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" maxOccurs="1" name="phone" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="phone2" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="phone3" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="email1" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="email2" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="cityDistrictId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" maxOccurs="1" name="bldgNo" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="unitNo" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="subNo" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="poBox" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Identity">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="recordId" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Activity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="Identity">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="dtId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="batchId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" maxOccurs="1" name="reference" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="status" type="DocumentStatus" />
+          <xs:element minOccurs="1" maxOccurs="1" name="releaseStatus" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="date" type="xs:dateTime" />
+          <xs:element minOccurs="1" maxOccurs="1" name="isVerified" nillable="true" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="DocumentStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UNIDENTIFIED" />
+      <xs:enumeration value="DRAFT" />
+      <xs:enumeration value="XXXXXXXXX" />
+      <xs:enumeration value="PROCESSED" />
+      <xs:enumeration value="RELEASED" />
+      <xs:enumeration value="CANCELLED" />
+      <xs:enumeration value="ON_HOLD" />
+      <xs:enumeration value="REJECTED" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="FinancialActivity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="Activity">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="currencyId" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="amount" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="plantId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="baseAmount" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="integrityStatus" nillable="true" type="xs:short" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="TrxHeader">
+    <xs:complexContent mixed="false">
+      <xs:extension base="FinancialActivity">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="clientId" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="taxId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="spId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="szId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="rateCalcMethod" type="xs:short" />
+          <xs:element minOccurs="1" maxOccurs="1" name="exRate" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="subtotal" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="miscAmount" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="isVattable" type="xs:boolean" />
+          <xs:element minOccurs="1" maxOccurs="1" name="vatAmount" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="tdType" nillable="true" type="xs:short" />
+          <xs:element minOccurs="1" maxOccurs="1" name="tdPct" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="tdAmount" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" maxOccurs="1" name="description" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="costPrice" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="oDocId" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Transaction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="TrxHeader">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="dgId" type="SystemFunction" />
+          <xs:element minOccurs="1" maxOccurs="1" name="glId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="siteId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" maxOccurs="1" name="clientRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="clientName" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="plId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="ptId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="dueDate" type="xs:dateTime" />
+          <xs:element minOccurs="1" maxOccurs="1" name="weight" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="volume" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="shipAddressId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="billAddressId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="printStatus" nillable="true" type="Flag" />
+          <xs:element minOccurs="1" maxOccurs="1" name="qty" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="listPrice" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="metalPrice" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="mdValue" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="mdPct" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="deliveryStatus" nillable="true" type="xs:short" />
+          <xs:element minOccurs="1" maxOccurs="1" name="contactId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="pcs" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="tpaFlags" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="balanceAmount" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="returnedAmount" nillable="true" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="SystemFunction">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BalanceFromPrevioudPeriod" />
+      <xs:enumeration value="UserCellPhoneVerification" />
+      <xs:enumeration value="UserEmailVerification" />
+      <xs:enumeration value="JournalVoucher" />
+      <xs:enumeration value="PriceListUpdate" />
+      <xs:enumeration value="MaterialAdjustment" />
+      <xs:enumeration value="MaterialTransfer" />
+      <xs:enumeration value="StockCount" />
+      <xs:enumeration value="AdjustItemCost" />
+      <xs:enumeration value="DraftTransfer" />
+      <xs:enumeration value="MetalReceiptVoucher" />
+      <xs:enumeration value="PaymentVoucher" />
+      <xs:enumeration value="ReceiptVoucher" />
+      <xs:enumeration value="CreditNote" />
+      <xs:enumeration value="DebitNote" />
+      <xs:enumeration value="ServiceBill" />
+      <xs:enumeration value="ServiceInvoice" />
+      <xs:enumeration value="MetalPaymentVoucher" />
+      <xs:enumeration value="BalanceTransfer" />
+      <xs:enumeration value="BalanceTransferPurchase" />
+      <xs:enumeration value="BalanceTransferSale" />
+      <xs:enumeration value="PaymentOrder" />
+      <xs:enumeration value="BalanceTransferMultiAccount" />
+      <xs:enumeration value="CreditLimitHold" />
+      <xs:enumeration value="AssetTransfer" />
+      <xs:enumeration value="Depreciation" />
+      <xs:enumeration value="CashIncrease" />
+      <xs:enumeration value="CashDecrease" />
+      <xs:enumeration value="CashTransfer" />
+      <xs:enumeration value="RecurringEntry" />
+      <xs:enumeration value="Assembly" />
+      <xs:enumeration value="ProductionOrder" />
+      <xs:enumeration value="JobOrder" />
+      <xs:enumeration value="Worksheet" />
+      <xs:enumeration value="IssueOfMaterial" />
+      <xs:enumeration value="JobTransfer" />
+      <xs:enumeration value="ProductionPlan" />
+      <xs:enumeration value="MaterialPlan" />
+      <xs:enumeration value="Damage" />
+      <xs:enumeration value="WorkCenterConsumption" />
+      <xs:enumeration value="Disassembly" />
+      <xs:enumeration value="ProductionQueue" />
+      <xs:enumeration value="ProductionSheet" />
+      <xs:enumeration value="DamageReturn" />
+      <xs:enumeration value="JobOrderWizard" />
+      <xs:enumeration value="BatchWorksheet" />
+      <xs:enumeration value="BatchTransfer" />
+      <xs:enumeration value="ItemDisposal" />
+      <xs:enumeration value="StandardCost" />
+      <xs:enumeration value="ProductionRequest" />
+      <xs:enumeration value="ProductionSummary" />
+      <xs:enumeration value="Sketch" />
+      <xs:enumeration value="ThreeDDesign" />
+      <xs:enumeration value="ThreeDPrint" />
+      <xs:enumeration value="ProductModelingCasting" />
+      <xs:enumeration value="Modeling" />
+      <xs:enumeration value="Rubber" />
+      <xs:enumeration value="Sample" />
+      <xs:enumeration value="PurchaseRequisition" />
+      <xs:enumeration value="PurchaseQuotation" />
+      <xs:enumeration value="PurchaseOrder" />
+      <xs:enumeration value="Shipment" />
+      <xs:enumeration value="PurchaseInvoice" />
+      <xs:enumeration value="PurchaseReturn" />
+      <xs:enumeration value="PurchaseGOCIn" />
+      <xs:enumeration value="PurchaseGOCOut" />
+      <xs:enumeration value="ShipmentReturn" />
+      <xs:enumeration value="DraftPurchaseReturn" />
+      <xs:enumeration value="SalesQuotation" />
+      <xs:enumeration value="SalesOrder" />
+      <xs:enumeration value="SalesInvoice" />
+      <xs:enumeration value="SalesReturn" />
+      <xs:enumeration value="SubsequentSalesDebit" />
+      <xs:enumeration value="SubsequentSalesCredit" />
+      <xs:enumeration value="ConsignmentOut" />
+      <xs:enumeration value="ConsignmentIn" />
+      <xs:enumeration value="DraftInvoice" />
+      <xs:enumeration value="DraftInvoiceReturn" />
+      <xs:enumeration value="DeliveryOrder" />
+      <xs:enumeration value="DeliveryReturn" />
+      <xs:enumeration value="DeliveryTrip" />
+      <xs:enumeration value="DeliveryExpense" />
+      <xs:enumeration value="Inbound" />
+      <xs:enumeration value="CostAllocation" />
+      <xs:enumeration value="RetailInvoice" />
+      <xs:enumeration value="RetailReturn" />
+      <xs:enumeration value="RetailPurchase" />
+      <xs:enumeration value="RetailPurchaseReturn" />
+      <xs:enumeration value="RepairRequest" />
+      <xs:enumeration value="WorkOrder" />
+      <xs:enumeration value="Wax" />
+      <xs:enumeration value="Casting" />
+      <xs:enumeration value="MeltingRequest" />
+      <xs:enumeration value="Melting" />
+      <xs:enumeration value="LabTest" />
+      <xs:enumeration value="Smelting" />
+      <xs:enumeration value="PurityAdjustment" />
+      <xs:enumeration value="Calibration" />
+      <xs:enumeration value="Cutting" />
+      <xs:enumeration value="ScrapAdjustment" />
+      <xs:enumeration value="MaterialRequest" />
+      <xs:enumeration value="MRP" />
+      <xs:enumeration value="Replenishment" />
+      <xs:enumeration value="LeaveRequest" />
+      <xs:enumeration value="ReturnFromLeave" />
+      <xs:enumeration value="EarnedLeave" />
+      <xs:enumeration value="BalanceAdjustment" />
+      <xs:enumeration value="LeavePayment" />
+      <xs:enumeration value="LoanRequest" />
+      <xs:enumeration value="TimeVariation" />
+      <xs:enumeration value="DuringShiftLeave" />
+      <xs:enumeration value="ResignationRequest" />
+      <xs:enumeration value="LetterRequest" />
+      <xs:enumeration value="EmployeePenalty" />
+      <xs:enumeration value="JobInfo" />
+      <xs:enumeration value="Payroll" />
+      <xs:enumeration value="ClientRelationship" />
+      <xs:enumeration value="CurrencyPurchase" />
+      <xs:enumeration value="CurrencySale" />
+      <xs:enumeration value="CurrencyCreditOrderPurchase" />
+      <xs:enumeration value="CurrencyCreditOrderSale" />
+      <xs:enumeration value="CreditInvoicePurchase" />
+      <xs:enumeration value="CreditInvoiceSales" />
+      <xs:enumeration value="KYC" />
+      <xs:enumeration value="ClientRelation" />
+      <xs:enumeration value="OutwardOrder" />
+      <xs:enumeration value="InwardTransfer" />
+      <xs:enumeration value="OutwardTransferModification" />
+      <xs:enumeration value="InwardTransferPayment" />
+      <xs:enumeration value="OutwardReturn" />
+      <xs:enumeration value="RemittanceReceiptVoucher" />
+      <xs:enumeration value="OutwardTransfer" />
+      <xs:enumeration value="OutwardReturnSettlement" />
+      <xs:enumeration value="CashCount" />
+      <xs:enumeration value="FixingSales" />
+      <xs:enumeration value="FixingPurchases" />
+      <xs:enumeration value="EventOrder" />
+      <xs:enumeration value="FixingSalesCancellation" />
+      <xs:enumeration value="FixingPurchaseCancellation" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Flag">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NO" />
+      <xs:enumeration value="YES" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="TransactionView">
+    <xs:complexContent mixed="false">
+      <xs:extension base="Transaction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="printStatusName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="dgName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="siteRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="plName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="ptName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="dtName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="contactName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="statusName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="spRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="clientVATNo" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="currencyRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="currencyName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="spName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="szName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="plantName" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="avgDiscount" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="NameRecord">
+    <xs:complexContent mixed="false">
+      <xs:extension base="Identity">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="name" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Client">
+    <xs:complexContent mixed="false">
+      <xs:extension base="NameRecord">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="reference" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="flName" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="accountId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="plId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="currencyId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="taxId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="ptId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="szId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="spId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="cgId" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="shipAddressId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="billAddressId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="languageId" nillable="true" type="xs:short" />
+          <xs:element minOccurs="1" maxOccurs="1" name="acquisitionDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="1" maxOccurs="1" name="isSubjectToVAT" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" maxOccurs="1" name="vatNumber" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="tdPct" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="maxDiscount" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="isInactive" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="1" maxOccurs="1" name="bpId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" maxOccurs="1" name="keywords" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="SalesPerson">
+    <xs:complexContent mixed="false">
+      <xs:extension base="NameRecord">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="spRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="cellPhone" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="commissionPct" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="plantId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="sptId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="commissionScheduleId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="userId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="targetType" nillable="true" type="xs:short" />
+          <xs:element minOccurs="1" maxOccurs="1" name="cashAccountId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="isInactive" nillable="true" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfMasterIDNumberView">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MasterIDNumberView" nillable="true" type="MasterIDNumberView" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MasterIDNumberView">
+    <xs:complexContent mixed="false">
+      <xs:extension base="MasterIDNumber">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="incName" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="MasterIDNumber">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="bpId" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="incId" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="idNum" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" name="expiryDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfItemView">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ItemView" nillable="true" type="ItemView" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ItemView">
+    <xs:complexContent mixed="false">
+      <xs:extension base="Item">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="siteRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="siteName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="muRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="muName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="spName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="categoryRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="categoryName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="groupRef" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="groupId" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" maxOccurs="1" name="groupName" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="length" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="width" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="depth" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="categoryId" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="trackBy" nillable="true" type="TrackBy" />
+          <xs:element minOccurs="1" maxOccurs="1" name="lotCategoryId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="muQty" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="msId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="ivtItem" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="1" maxOccurs="1" name="netUnitPrice" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="extendedPriceAfterTax" type="xs:decimal" />
+          <xs:element minOccurs="0" maxOccurs="1" name="metalRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="taxRef" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="urlPicture" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="mdTypeName" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="decimals" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="itemPurity" nillable="true" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Item">
+    <xs:complexContent mixed="false">
+      <xs:extension base="BaseTrxItem">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="trxId" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="seqNo" type="xs:short" />
+          <xs:element minOccurs="1" maxOccurs="1" name="componentSeqNo" type="xs:short" />
+          <xs:element minOccurs="0" maxOccurs="1" name="barcode" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="itemName" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="siteId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="spId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="netWeight" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="netVolume" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="1" maxOccurs="1" name="applyVat" type="xs:boolean" />
+          <xs:element minOccurs="1" maxOccurs="1" name="minPrice" nillable="true" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="BaseTrxItem">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="itemId" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="sku" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" name="taxId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="priceType" type="xs:short" />
+      <xs:element minOccurs="1" maxOccurs="1" name="basePrice" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="baseLaborPrice" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="volume" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="weight" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="isMetal" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="1" maxOccurs="1" name="metalId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="metalPurity" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="unitPrice" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="unitCost" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="currentItemWeight" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="upo" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="qty" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="muId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="baseQty" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="pieces" nillable="true" type="xs:short" />
+      <xs:element minOccurs="1" maxOccurs="1" name="mdAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="mdType" nillable="true" type="xs:short" />
+      <xs:element minOccurs="1" maxOccurs="1" name="mdValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="vatAmount" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="extendedPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" maxOccurs="1" name="notes" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="TrackBy">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None" />
+      <xs:enumeration value="SerialNo" />
+      <xs:enumeration value="Lot" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ArrayOfMetalSummary">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MetalSummary" nillable="true" type="MetalSummary" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MetalSummary">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="currencyId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="metalId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="metalRef" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" name="metalPurity" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="qty" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="laborPrice" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="weight" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="priceType" type="xs:short" />
+      <xs:element minOccurs="0" maxOccurs="1" name="priceTypeName" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ClientQuickView">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="asOfDate" type="xs:dateTime" />
+      <xs:element minOccurs="1" maxOccurs="1" name="clientId" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="yearOpenAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="invoicedAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="saleReturnAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="receivedAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="debitNoteAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="creditNoteAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="balance" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" maxOccurs="1" name="phone" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="phone2" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="phone3" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" name="lastInvoiceDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="1" maxOccurs="1" name="lastReceiptDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
