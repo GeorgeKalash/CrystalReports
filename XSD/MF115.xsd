@@ -41,6 +41,8 @@
       <xs:element minOccurs="1" maxOccurs="1" name="clientId" nillable="true" type="xs:int" />
       <xs:element minOccurs="1" maxOccurs="1" name="sts_qty" type="xs:decimal" />
       <xs:element minOccurs="1" maxOccurs="1" name="lts_qty" type="xs:decimal" />
+      <xs:element minOccurs="1" maxOccurs="1" name="priority" nillable="true" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="requestQty" nillable="true" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
 </xs:schema>
